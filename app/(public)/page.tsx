@@ -1,13 +1,12 @@
 import Image from "next/image";
 
+import ReleaseRow from "@/components/massively/ReleaseRow";
 import ShowList from "@/components/massively/ShowList";
-import SpotifyTrackEmbed from "@/components/massively/SpotifyTrackEmbed";
+import { SpotifyReleaseEmbed } from "@/components/massively/SpotifyTrackEmbed";
 import YouTubeEmbed from "@/components/massively/YouTubeEmbed";
-import { siteConfig } from "@/lib/site";
+import { latestRelease, olderReleases, siteConfig } from "@/lib/site";
 
 export default function OverviewPage() {
-  const { single, promoVideo } = siteConfig;
-
   return (
     <>
       <section className="post">
@@ -15,36 +14,45 @@ export default function OverviewPage() {
           <div className="col-6 col-12-medium">
             <span className="image fit">
               <Image
-                src={single.artwork}
-                alt={`${siteConfig.name} debut single "${single.title}" out now`}
-                width={single.artworkWidth}
-                height={single.artworkHeight}
+                src={latestRelease.artwork}
+                alt={`${siteConfig.name} new single "${latestRelease.title}" out now`}
+                width={latestRelease.artworkWidth}
+                height={latestRelease.artworkHeight}
                 priority
                 sizes="(max-width: 980px) 92vw, 460px"
                 style={{ width: "100%", height: "auto" }}
               />
             </span>
           </div>
-          {promoVideo.id && (
+          {latestRelease.video && (
             <div className="col-6 col-12-medium">
               <div className="rr-video-col">
-                <h4>Next single coming soon...</h4>
+                <h4>
+                  {latestRelease.label} &ldquo;{latestRelease.title}&rdquo; out now
+                </h4>
                 <YouTubeEmbed
-                  videoId={promoVideo.id}
-                  vertical={promoVideo.vertical}
+                  videoId={latestRelease.video.id}
+                  vertical={latestRelease.video.vertical}
                 />
               </div>
             </div>
           )}
         </div>
 
-        {single.spotifyTrackId && (
-          <SpotifyTrackEmbed
-            trackId={single.spotifyTrackId}
-            title={`${single.title} on Spotify`}
-          />
-        )}
+        <SpotifyReleaseEmbed release={latestRelease} />
       </section>
+
+      {olderReleases.length > 0 && (
+        <section className="post">
+          <h2>Earlier Releases</h2>
+          {olderReleases.map((release, index) => (
+            <div key={release.title}>
+              {index > 0 && <hr className="break" />}
+              <ReleaseRow release={release} />
+            </div>
+          ))}
+        </section>
+      )}
 
       <article className="shows post featured">
         <h1>Upcoming Shows</h1>

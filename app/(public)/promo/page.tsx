@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 
 import PromoIntakeForm from "@/components/massively/PromoIntakeForm";
+import { SpotifyReleaseEmbed } from "@/components/massively/SpotifyTrackEmbed";
 import YouTubeEmbed from "@/components/massively/YouTubeEmbed";
-import { siteConfig } from "@/lib/site";
-
-const { promoVideo } = siteConfig;
+import { latestRelease, siteConfig } from "@/lib/site";
 
 /** Shared by link only, so it is kept out of the nav and out of search. */
 export const metadata: Metadata = {
-  title: `${siteConfig.name} - ${promoVideo.title}`,
+  title: `${siteConfig.name} - ${latestRelease.title}`,
   robots: { index: false, follow: false },
 };
 
@@ -16,22 +15,29 @@ export default function PromoPage() {
   return (
     <article className="post featured text-center">
       <header className="major">
-        <h1>{promoVideo.title}</h1>
-        <p>The next single from {siteConfig.name}. Coming soon.</p>
+        <h1>{latestRelease.title}</h1>
+        <p>The new single from {siteConfig.name}. Out now.</p>
       </header>
 
-      <div className="rr-promo-video">
-        <YouTubeEmbed videoId={promoVideo.id} vertical={promoVideo.vertical} />
-      </div>
+      {latestRelease.video && (
+        <div className="rr-promo-video">
+          <YouTubeEmbed
+            videoId={latestRelease.video.id}
+            vertical={latestRelease.video.vertical}
+          />
+        </div>
+      )}
+
+      <SpotifyReleaseEmbed release={latestRelease} />
 
       <hr className="break" />
 
-      <h2>Get {promoVideo.title} First</h2>
+      <h2>Stay in the Loop</h2>
       <p>
-        Leave your details and we&apos;ll let you know the moment it drops, plus
+        Leave your details and we&apos;ll let you know about new music, plus
         when the Revue is headed to your town.
       </p>
-      <PromoIntakeForm songTitle={promoVideo.title} />
+      <PromoIntakeForm songTitle={latestRelease.title} />
     </article>
   );
 }

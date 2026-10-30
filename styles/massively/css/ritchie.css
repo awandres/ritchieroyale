@@ -184,6 +184,26 @@ input[type="checkbox"]:checked + label:before {
 	text-align: center;
 }
 
+/* The city sits under the venue, so it follows that column's alignment. */
+.shows .align-right p {
+	text-align: right;
+	margin-bottom: 1.25em;
+}
+
+.rr-show-poster {
+	display: block;
+	max-width: 360px;
+	margin: 1rem auto 0;
+	border-bottom: 0;
+}
+
+.rr-show-poster img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 4px;
+}
+
 #main > .shows {
 	padding-top: 3rem !important;
 }
@@ -304,7 +324,98 @@ ul.epk-social li .icon:before {
    full-width post would run several screens tall on desktop. */
 .rr-promo-video {
 	max-width: 420px;
-	margin: 0 auto;
+	margin: 0 auto 2rem;
+}
+
+/* Room between the press photos and the bio; stacked on smaller screens. */
+@media (min-width: 981px) {
+	.rr-about-text {
+		padding-left: 2.5rem !important;
+	}
+}
+
+/* Profile links under the bio, as a plain list rather than bullets. */
+.rr-profile-links {
+	list-style: none;
+	padding-left: 0;
+	margin-bottom: 2rem;
+}
+
+.rr-profile-links li {
+	padding-left: 0;
+	word-break: break-word;
+}
+
+/* Press quotes ---------------------------------------------------------- */
+
+.rr-press h4 {
+	text-align: left;
+	margin-bottom: 0.75em;
+}
+
+.rr-press blockquote {
+	text-align: left;
+}
+
+.rr-press blockquote > p {
+	margin-bottom: 0.75em;
+}
+
+.rr-press blockquote footer {
+	font-size: 0.9rem;
+	font-style: normal;
+	color: var(--m-muted);
+}
+
+/* EPK ------------------------------------------------------------------- */
+
+/* Holds the Spotify artist player, whose iframe fills its parent's height. */
+.rr-epk-embed {
+	height: 400px;
+	margin-bottom: 2rem;
+}
+
+@media (min-width: 981px) {
+	/* Square, to end level with the square video column beside it. */
+	.rr-epk-embed {
+		height: auto;
+		aspect-ratio: 1 / 1;
+	}
+}
+
+.rr-epk-section {
+	margin-top: 3rem;
+}
+
+/* Full width under the bio, but capped so the two columns stay near centre. */
+.rr-epk-stage {
+	text-align: center;
+	max-width: 40rem;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/*
+	The template sizes mosaic columns to the available width, so the column
+	count drifts and hand-planned layouts leave holes. Pinned to four here; the
+	grids in lib/site.ts are laid out for that. Phones still stack (see below).
+*/
+@media (min-width: 768px) {
+	.rr-epk-grid .grid-wrapper {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+.rr-epk-venues {
+	text-align: center;
+}
+
+.rr-epk-venues h2 {
+	margin-bottom: 1.5em;
+}
+
+.rr-epk-venues h5 {
+	margin-bottom: 0.5em;
 }
 
 /* Photo grid ------------------------------------------------------------- */

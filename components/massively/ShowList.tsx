@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { Show } from "@/lib/site";
 
 /**
@@ -36,6 +38,22 @@ export default function ShowList({ shows }: { shows: Show[] }) {
               {show.support?.map((act) => <h6 key={act}>{act}</h6>)}
             </div>
           </div>
+          {show.poster && (
+            <a
+              href={show.poster.src}
+              target="_blank"
+              rel="noreferrer"
+              className="rr-show-poster"
+            >
+              <Image
+                src={show.poster.src}
+                alt={`${show.venue} ${show.date} show poster`}
+                width={show.poster.width}
+                height={show.poster.height}
+                sizes="(max-width: 736px) 80vw, 360px"
+              />
+            </a>
+          )}
           <hr className="break" />
         </div>
       ))}

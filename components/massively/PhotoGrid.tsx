@@ -34,6 +34,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
               src={photo.src}
               alt={photo.alt}
               loading="lazy"
+              style={photo.focus ? { objectPosition: photo.focus } : undefined}
               onClick={() => setEnlarged(photo)}
             />
           </div>

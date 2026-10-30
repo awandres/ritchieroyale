@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 
+import ReleaseRow from "@/components/massively/ReleaseRow";
 import SpotifyArtistEmbed, {
   SpotifyAlbumEmbed,
 } from "@/components/massively/SpotifyArtistEmbed";
-import SpotifyTrackEmbed from "@/components/massively/SpotifyTrackEmbed";
 import YouTubeEmbed from "@/components/massively/YouTubeEmbed";
 import { albums, siteConfig } from "@/lib/site";
 
@@ -13,37 +12,16 @@ export const metadata: Metadata = {
 };
 
 export default function MusicPage() {
-  const { single } = siteConfig;
-
   return (
     <section className="post">
       <h1>Music</h1>
 
-      <div className="row gtr-50">
-        <div className="col-6 col-12-medium">
-          <span className="image fit">
-            <Image
-              src={single.artwork}
-              alt={`${siteConfig.name} debut single "${single.title}" out now`}
-              width={single.artworkWidth}
-              height={single.artworkHeight}
-              priority
-              sizes="(max-width: 980px) 92vw, 460px"
-              style={{ width: "100%", height: "auto" }}
-            />
-          </span>
+      {siteConfig.releases.map((release, index) => (
+        <div key={release.title}>
+          {index > 0 && <hr className="break" />}
+          <ReleaseRow release={release} priority={index === 0} />
         </div>
-        <div className="col-6 col-12-medium">
-          <h4>Debut Single</h4>
-          <p>&ldquo;{single.title}&rdquo; - out now.</p>
-          {single.spotifyTrackId && (
-            <SpotifyTrackEmbed
-              trackId={single.spotifyTrackId}
-              title={`${single.title} on Spotify`}
-            />
-          )}
-        </div>
-      </div>
+      ))}
 
       {siteConfig.spotifyArtistId && (
         <>

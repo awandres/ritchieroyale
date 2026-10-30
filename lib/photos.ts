@@ -14,6 +14,8 @@ export type Photo = {
   src: string;
   alt: string;
   span: PhotoSpan;
+  /** CSS object-position, for photos whose subject the centred crop cuts off. */
+  focus?: string;
 };
 
 /**
