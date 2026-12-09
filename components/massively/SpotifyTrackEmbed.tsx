@@ -5,7 +5,7 @@ function SpotifyEmbed({
   id,
   title,
 }: {
-  kind: "track" | "playlist";
+  kind: "track" | "album" | "playlist";
   id: string;
   title: string;
 }) {
@@ -33,19 +33,35 @@ export function SpotifyPlaylistEmbed({
   return <SpotifyEmbed kind="playlist" id={playlistId} title={title} />;
 }
 
-/** The release's promo playlist if it has one, otherwise the track itself. */
-export function SpotifyReleaseEmbed({ release }: { release: Release }) {
-  return release.spotifyPlaylistId ? (
-    <SpotifyPlaylistEmbed
-      playlistId={release.spotifyPlaylistId}
-      title={`${release.title} playlist on Spotify`}
-    />
-  ) : (
-    <SpotifyTrackEmbed
-      trackId={release.spotifyTrackId}
-      title={`${release.title} on Spotify`}
-    />
-  );
+/**
+ * The release's promo playlist if it has one and `withPlaylist` is set,
+ * otherwise the track, otherwise the album. Renders nothing for releases that
+ * are not on Spotify.
+ */
+export function SpotifyReleaseEmbed({
+  release,
+  withPlaylist = true,
+}: {
+  release: Release;
+  withPlaylist?: boolean;
+}) {
+  const title = `${release.title} on Spotify`;
+
+  if (withPlaylist && release.spotifyPlaylistId) {
+    return (
+      <SpotifyPlaylistEmbed
+        playlistId={release.spotifyPlaylistId}
+        title={`${release.title} playlist on Spotify`}
+      />
+    );
+  }
+  if (release.spotifyTrackId) {
+    return <SpotifyTrackEmbed trackId={release.spotifyTrackId} title={title} />;
+  }
+  if (release.spotifyAlbumId) {
+    return <SpotifyEmbed kind="album" id={release.spotifyAlbumId} title={title} />;
+  }
+  return null;
 }
 
 export default function SpotifyTrackEmbed({

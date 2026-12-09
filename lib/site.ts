@@ -27,13 +27,23 @@ export type Release = {
   artwork: string;
   artworkWidth: number;
   artworkHeight: number;
+  /** Replaces the default `"<title>" - out now.` line under the label. */
+  blurb?: string;
   /** Spotify track ID for the embedded player. */
-  spotifyTrackId: string;
+  spotifyTrackId?: string;
+  /** Spotify album ID, for releases published as an album rather than a track. */
+  spotifyAlbumId?: string;
   /**
    * Playlist promoting this release. When set, the Overview and /promo pages
    * embed it in place of the single track.
    */
   spotifyPlaylistId?: string;
+  /** Smart link covering every service, used for the main "Listen Now" button. */
+  smartLink?: string;
+  /** Used for the main button when there is no smart link. */
+  bandcampUrl?: string;
+  /** Per-service links, shown as icons beside the main button. */
+  links?: SocialLink[];
   /** Promo clip shown beside the artwork when this is the newest release. */
   video?: Video;
 };
@@ -56,8 +66,29 @@ export type Show = {
  */
 const releases: Release[] = [
   {
-    title: "Seventh Heaven",
+    title: "Know How It Feels",
     label: "New Single",
+    artwork: "/images/know-how-it-feels.jpg",
+    artworkWidth: 640,
+    artworkHeight: 640,
+    spotifyAlbumId: "5hlnZANk354m7DmFl8AeOm",
+    smartLink: "https://ffm.to/know-how-it-feels",
+    links: [
+      {
+        label: "Spotify",
+        href: "https://open.spotify.com/album/5hlnZANk354m7DmFl8AeOm",
+        icon: "fa-spotify",
+      },
+      {
+        label: "Apple Music",
+        href: "https://music.apple.com/us/album/know-how-it-feels-single/6832923854",
+        icon: "fa-itunes-note",
+      },
+    ],
+  },
+  {
+    title: "Seventh Heaven",
+    label: "Second Single",
     artwork: "/images/seventh-heaven.jpg",
     artworkWidth: 1080,
     artworkHeight: 1080,
@@ -75,11 +106,28 @@ const releases: Release[] = [
   },
 ];
 
+const bandcampDemoUrl =
+  "https://ritchieroyale.bandcamp.com/album/ritchie-royale-demo";
+
+/**
+ * Kept out of `releases` so it never becomes the featured single. Anywhere the
+ * site links to the demo, it goes to Bandcamp; there is no embed for it.
+ */
+const demo: Release = {
+  title: "Demo",
+  label: "Demo",
+  artwork: "/images/demo.jpg",
+  artworkWidth: 900,
+  artworkHeight: 900,
+  blurb: "The original three-track demo, on Bandcamp.",
+  bandcampUrl: bandcampDemoUrl,
+};
+
 export const siteConfig = {
   name: "Ritchie Royale",
   tagline: "Rock N' Roll Revue",
   description:
-    `Ritchie Royale's Rock N' Roll Revue - new single "Seventh Heaven" out now.`,
+    `Ritchie Royale's Rock N' Roll Revue - new single "Know How It Feels" out now.`,
   email: "alex.r.wandres@gmail.com",
 
   /** Site logo, shown in the header. Square crop of the double-R pin. */
@@ -90,6 +138,7 @@ export const siteConfig = {
   },
 
   releases,
+  demo,
 
   /** Biography for the Press and EPK pages, one entry per paragraph. */
   bio: [
@@ -116,6 +165,11 @@ export const siteConfig = {
       label: "Spotify",
       text: "open.spotify.com/artist/63vAEGHUxuAZyBsSWvpSHq",
       href: "https://open.spotify.com/artist/63vAEGHUxuAZyBsSWvpSHq",
+    },
+    {
+      label: "Bandcamp",
+      text: "ritchieroyale.bandcamp.com/album/ritchie-royale-demo",
+      href: bandcampDemoUrl,
     },
     {
       label: "Linktree",
@@ -148,6 +202,11 @@ export const siteConfig = {
       label: "Apple Music",
       href: "https://music.apple.com/us/artist/ritchie-royale/6808670519",
       icon: "fa-itunes-note",
+    },
+    {
+      label: "Bandcamp",
+      href: bandcampDemoUrl,
+      icon: "fa-bandcamp",
     },
     {
       label: "Instagram",
@@ -220,7 +279,8 @@ export const press: PressItem[] = [
 export const epk = {
   /** Spotify artist ID for the player at the top of the page. */
   spotifyArtistId: "63vAEGHUxuAZyBsSWvpSHq",
-  featuredVideo: latestRelease.video,
+  /** The newest release that has one, which is not always the newest release. */
+  featuredVideo: releases.find((release) => release.video)?.video,
 
   sharedStageWith: [
     "Badflower",

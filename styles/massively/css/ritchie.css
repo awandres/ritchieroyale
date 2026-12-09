@@ -240,6 +240,54 @@ input[type="checkbox"]:checked + label:before {
 	color: #c32aa3;
 }
 
+.epk-social .fa-bandcamp {
+	color: #629aa9;
+}
+
+/* Listen button and service icons under a release. ------------------------ */
+
+.rr-release-links {
+	margin-bottom: 2rem;
+}
+
+.rr-release-links ul.actions,
+.rr-release-links ul.icons {
+	margin-bottom: 1rem;
+}
+
+/* Stands in for the promo video when the featured release has none. */
+.rr-feature-col {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	text-align: center;
+	margin-bottom: 2rem;
+}
+
+.rr-feature-col h2 {
+	margin-bottom: 0.5rem;
+}
+
+.rr-feature-col p {
+	text-align: center;
+}
+
+.rr-feature-col ul.actions {
+	justify-content: center;
+}
+
+/* The column owns the spacing below itself. */
+.rr-feature-col .rr-release-links {
+	margin-bottom: 0;
+}
+
+@media (min-width: 981px) {
+	/* Square, so the copy centres against the square artwork beside it. */
+	.rr-feature-col {
+		aspect-ratio: 1 / 1;
+	}
+}
+
 ul.epk-social li .icon:before {
 	font-size: 1.5rem !important;
 }

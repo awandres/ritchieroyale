@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import ReleaseLinks from "@/components/massively/ReleaseLinks";
 import ReleaseRow from "@/components/massively/ReleaseRow";
 import ShowList from "@/components/massively/ShowList";
 import { SpotifyReleaseEmbed } from "@/components/massively/SpotifyTrackEmbed";
@@ -24,8 +25,8 @@ export default function OverviewPage() {
               />
             </span>
           </div>
-          {latestRelease.video && (
-            <div className="col-6 col-12-medium">
+          <div className="col-6 col-12-medium">
+            {latestRelease.video ? (
               <div className="rr-video-col">
                 <h4>
                   {latestRelease.label} &ldquo;{latestRelease.title}&rdquo; out now
@@ -35,8 +36,15 @@ export default function OverviewPage() {
                   vertical={latestRelease.video.vertical}
                 />
               </div>
-            </div>
-          )}
+            ) : (
+              <div className="rr-feature-col">
+                <h4>{latestRelease.label}</h4>
+                <h2>{latestRelease.title}</h2>
+                <p>Out now everywhere.</p>
+                <ReleaseLinks release={latestRelease} />
+              </div>
+            )}
+          </div>
         </div>
 
         <SpotifyReleaseEmbed release={latestRelease} />

@@ -1,9 +1,10 @@
 import Image from "next/image";
 
-import SpotifyTrackEmbed from "@/components/massively/SpotifyTrackEmbed";
+import ReleaseLinks from "@/components/massively/ReleaseLinks";
+import { SpotifyReleaseEmbed } from "@/components/massively/SpotifyTrackEmbed";
 import { siteConfig, type Release } from "@/lib/site";
 
-/** Artwork on the left, label and Spotify player on the right. */
+/** Artwork on the left; label, links and Spotify player on the right. */
 export default function ReleaseRow({
   release,
   priority = false,
@@ -28,11 +29,9 @@ export default function ReleaseRow({
       </div>
       <div className="col-6 col-12-medium">
         <h4>{release.label}</h4>
-        <p>&ldquo;{release.title}&rdquo; - out now.</p>
-        <SpotifyTrackEmbed
-          trackId={release.spotifyTrackId}
-          title={`${release.title} on Spotify`}
-        />
+        <p>{release.blurb ?? <>&ldquo;{release.title}&rdquo; - out now.</>}</p>
+        <ReleaseLinks release={release} />
+        <SpotifyReleaseEmbed release={release} withPlaylist={false} />
       </div>
     </div>
   );

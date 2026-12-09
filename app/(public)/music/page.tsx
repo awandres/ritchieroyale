@@ -23,6 +23,9 @@ export default function MusicPage() {
         </div>
       ))}
 
+      <hr className="break" />
+      <ReleaseRow release={siteConfig.demo} />
+
       {siteConfig.spotifyArtistId && (
         <>
           <h2>Top Tracks</h2>
